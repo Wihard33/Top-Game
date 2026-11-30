@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wihard's best — Топ настільних ігор{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'games/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'games:index' %}" class="logo">
+                <span class="logo-badge">🎲</span>
+                <span class="logo-text">Wihard's <strong>best</strong></span>
+            </a>
+            <p class="tagline">За мотивами BGG</p>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>2026 Wihard's best</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'games/js/main.js' %}"></script>
+</body>
+</html>

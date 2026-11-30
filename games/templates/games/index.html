@@ -1,0 +1,54 @@
+{% extends "games/base.html" %}
+
+{% block content %}
+<section class="toolbar">
+    <h1>Топ-10 настільних ігор</h1>
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Пошук за назвою або механікою..." aria-label="Пошук ігор">
+        <select id="playerFilter" aria-label="Фільтр за кількістю гравців">
+            <option value="all">Будь-яка кількість гравців</option>
+            <option value="1">Для 1 гравця (Соло)</option>
+            <option value="2">Для 2 гравців</option>
+            <option value="4">Для 4 гравців</option>
+        </select>
+    </div>
+</section>
+
+<section class="games-grid" id="gamesGrid">
+    {% for game in games %}
+    <article class="game-card"
+             data-title="{{ game.title|lower }} {{ game.mechanics|lower }}"
+             data-min="{{ game.min_players }}"
+             data-max="{{ game.max_players }}">
+        <div class="card-media">
+            <span class="rank-badge">#{{ game.rank }}</span>
+            <span class="rating-badge">★ {{ game.bgg_rating }}</span>
+            {% if game.get_image %}
+                <img src="{{ game.get_image }}" alt="{{ game.title }}" loading="lazy">
+            {% else %}
+                <div class="img-placeholder">{{ game.title }}</div>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <h2 class="card-title">
+                <a href="{% url 'games:detail' game.slug %}">{{ game.title }}</a>
+                <span class="year">({{ game.year }})</span>
+            </h2>
+
+            <div class="meta-pills">
+                <span>👥 {{ game.min_players }}–{{ game.max_players }}</span>
+                <span>⏱ {{ game.play_time }}</span>
+                <span>🧠 {{ game.weight }}/5</span>
+            </div>
+
+            <p class="card-desc">{{ game.short_description }}</p>
+
+            <a href="{% url 'games:detail' game.slug %}" class="btn-primary">Детальніше про гру →</a>
+        </div>
+    </article>
+    {% empty %}
+        <p>Ігор ще немає. Додайте їх через адмін-панель або скрипт наповнення.</p>
+    {% endfor %}
+</section>
+{% endblock %}

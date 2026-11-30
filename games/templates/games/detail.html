@@ -1,0 +1,62 @@
+{% extends "games/base.html" %}
+
+{% block title %}#{{ game.rank }} {{ game.title }} — Wihard's best{% endblock %}
+
+{% block content %}
+<a href="{% url 'games:index' %}" class="back-link">← Назад до списку топ-10</a>
+
+<article class="detail-layout">
+    <div class="detail-poster">
+        {% if game.get_image %}
+            <img src="{{ game.get_image }}" alt="{{ game.title }}">
+        {% else %}
+            <div class="img-placeholder large">{{ game.title }}</div>
+        {% endif %}
+
+        {% if game.bgg_url %}
+            <a href="{{ game.bgg_url }}" target="_blank" rel="noopener" class="btn-outline">
+                Відкрити сторінку на BGG ↗
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="detail-info">
+        <div class="detail-header">
+            <span class="rank-pill">Місце #{{ game.rank }} у топі</span>
+            <span class="rating-pill">Рейтинг BGG: ★ {{ game.bgg_rating }}</span>
+        </div>
+
+        <h1>{{ game.title }} <span class="year">({{ game.year }})</span></h1>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">Гравці</span>
+                <span class="stat-value">{{ game.min_players }}–{{ game.max_players }}</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Час партії</span>
+                <span class="stat-value">{{ game.play_time }}</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Складність</span>
+                <span class="stat-value">{{ game.weight }} / 5.00</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Автор(и)</span>
+                <span class="stat-value">{{ game.designer|default:"—" }}</span>
+            </div>
+        </div>
+
+        {% if game.mechanics %}
+        <div class="mechanics-box">
+            <strong>Ключові механіки:</strong> {{ game.mechanics }}
+        </div>
+        {% endif %}
+
+        <div class="full-description">
+            <h2>Про гру</h2>
+            {{ game.full_description|linebreaks }}
+        </div>
+    </div>
+</article>
+{% endblock %}
